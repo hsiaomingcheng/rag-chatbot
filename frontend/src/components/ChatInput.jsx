@@ -26,7 +26,7 @@ export default function ChatInput({ onSend, disabled }) {
         event.preventDefault()
         submit()
       }}
-      className="flex items-end gap-2 border-t border-slate-200 px-4 py-3 dark:border-slate-800"
+      className="flex items-end gap-2 border-t border-stone-200 px-4 py-3 dark:border-stone-800"
     >
       <textarea
         value={value}
@@ -36,12 +36,12 @@ export default function ChatInput({ onSend, disabled }) {
         rows={1}
         placeholder="Ask about Chris..."
         aria-label="Your question"
-        className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
       />
       <button
         type="submit"
         disabled={disabled || !value.trim()}
-        className="h-[44px] rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-[44px] rounded-xl bg-rose-600 px-5 text-sm font-medium text-white transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Send
       </button>

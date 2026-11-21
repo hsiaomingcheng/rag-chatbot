@@ -63,14 +63,14 @@ export default function App() {
   }
 
   return (
-    // Outer layer: tinted page background with ~10% of the window height above and below (sm+ screens).
-    <div className="h-full bg-slate-100 sm:px-4 sm:py-[10vh] dark:bg-slate-900">
+    // Outer layer: soft warm gradient background with ~10% of the window height above and below (sm+ screens).
+    <div className="h-full bg-linear-to-br from-amber-50 via-orange-50 to-rose-100 sm:px-4 sm:py-[10vh] dark:from-stone-950 dark:via-stone-950 dark:to-stone-900">
       {/* On wide screens the profile sits to the left of the chat window. */}
       <div className="mx-auto flex h-full max-w-3xl gap-8 xl:max-w-[1280px]">
         <ProfileSidebar />
         {/* The chat window: bordered, rounded and lightly shadowed so it reads as a window. */}
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white sm:rounded-2xl sm:border sm:border-slate-300 sm:shadow-lg dark:bg-slate-950 dark:sm:border-slate-700">
-          <ChatHeader />
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white sm:rounded-2xl sm:border sm:border-stone-200 sm:shadow-xl sm:shadow-rose-900/5 dark:bg-stone-950 dark:sm:border-stone-700">
+          <ChatHeader serverStatus={serverStatus} />
           <ServerBanner serverStatus={serverStatus} />
           <MessageList
             messages={messages}

@@ -19,15 +19,15 @@ const markdownComponents = {
     />
   ),
   code: ({ node: _node, ...props }) => (
-    <code className="rounded bg-slate-200 px-1 py-0.5 text-[0.85em] dark:bg-slate-700" {...props} />
+    <code className="rounded bg-stone-200 px-1 py-0.5 text-[0.85em] dark:bg-stone-700" {...props} />
   ),
 }
 
 export default function MessageBubble({ role, text, isError }) {
   const isUser = role === 'user'
 
-  let style = 'rounded-bl-sm bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100'
-  if (isUser) style = 'rounded-br-sm bg-indigo-600 text-white'
+  let style = 'rounded-bl-sm bg-stone-100 text-stone-900 dark:bg-stone-800 dark:text-stone-100'
+  if (isUser) style = 'rounded-br-sm bg-rose-600 text-white'
   if (isError) {
     style =
       'rounded-bl-sm border border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200'
