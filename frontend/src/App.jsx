@@ -3,6 +3,7 @@ import { ChatError, streamAnswer } from './api/chatApi'
 import ChatHeader from './components/ChatHeader'
 import ChatInput from './components/ChatInput'
 import MessageList from './components/MessageList'
+import ProfileSidebar from './components/ProfileSidebar'
 import ServerBanner from './components/ServerBanner'
 import useServerStatus from './hooks/useServerStatus'
 
@@ -62,16 +63,24 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto flex h-full max-w-3xl flex-col bg-white dark:bg-slate-950">
-      <ChatHeader />
-      <ServerBanner serverStatus={serverStatus} />
-      <MessageList
-        messages={messages}
-        showTyping={status === 'waiting'}
-        busy={blocked}
-        onPickQuestion={handleSend}
-      />
-      <ChatInput onSend={handleSend} disabled={blocked} />
+    // Outer layer: tinted page background with ~10% of the window height above and below (sm+ screens).
+    <div className="h-full bg-slate-100 sm:px-4 sm:py-[10vh] dark:bg-slate-900">
+      {/* On wide screens the profile sits to the left of the chat window. */}
+      <div className="mx-auto flex h-full max-w-3xl gap-8 xl:max-w-[1280px]">
+        <ProfileSidebar />
+        {/* The chat window: bordered, rounded and lightly shadowed so it reads as a window. */}
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-white sm:rounded-2xl sm:border sm:border-slate-300 sm:shadow-lg dark:bg-slate-950 dark:sm:border-slate-700">
+          <ChatHeader />
+          <ServerBanner serverStatus={serverStatus} />
+          <MessageList
+            messages={messages}
+            showTyping={status === 'waiting'}
+            busy={blocked}
+            onPickQuestion={handleSend}
+          />
+          <ChatInput onSend={handleSend} disabled={blocked} />
+        </div>
+      </div>
     </div>
   )
 }
