@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* `font-display` class: used for the name and headlines only. */
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   color-scheme: light dark;
 }

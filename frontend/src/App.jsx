@@ -7,16 +7,11 @@ import ProfileSidebar from './components/ProfileSidebar'
 import ServerBanner from './components/ServerBanner'
 import useServerStatus from './hooks/useServerStatus'
 
-const WELCOME = {
-  id: 'welcome',
-  role: 'assistant',
-  text: "Hi! I'm an AI assistant that answers questions about Chris Hsiao using his CV. Try one of the questions below, or ask your own.",
-}
-
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
 
 export default function App() {
-  const [messages, setMessages] = useState([WELCOME])
+  // Starts empty: MessageList shows the welcome headline and suggested questions until the first question.
+  const [messages, setMessages] = useState([])
   // idle: ready | waiting: sent, no text yet | streaming: answer arriving
   const [status, setStatus] = useState('idle')
   const serverStatus = useServerStatus()

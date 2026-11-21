@@ -35,7 +35,7 @@ const LINKS = [
 function Section({ title, children }) {
   return (
     <section>
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-rose-800/60 dark:text-rose-300/70">
+      <h2 className="mb-1.5 text-sm font-semibold text-stone-900 dark:text-stone-100">
         {title}
       </h2>
       {children}
@@ -48,10 +48,7 @@ export default function ProfileSidebar() {
   return (
     <aside className="hidden w-[352px] shrink-0 space-y-6 self-center overflow-y-auto text-sm text-stone-700 xl:block dark:text-stone-300">
       <div>
-        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-amber-400 to-rose-400 text-lg font-semibold text-white shadow-md ring-4 ring-white/80 dark:ring-white/10">
-          CH
-        </div>
-        <h2 className="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
           Chris Hsiao
         </h2>
         <p className="mt-2 leading-relaxed">
@@ -88,7 +85,8 @@ export default function ProfileSidebar() {
         </ul>
       </Section>
 
-      <Section title="Links">
+      {/* No heading: the icons already say what these are. */}
+      <section>
         <ul className="space-y-1.5">
           {LINKS.map(({ icon, label, href }) => (
             <li key={href}>
@@ -96,7 +94,7 @@ export default function ProfileSidebar() {
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-stone-700 transition hover:text-rose-600 dark:text-stone-300 dark:hover:text-rose-300"
+                className="inline-flex items-center gap-2 rounded text-stone-700 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 hover:text-rose-600 dark:text-stone-300 dark:hover:text-rose-300"
               >
                 <span className="text-rose-400">{ICONS[icon]}</span>
                 <span className="underline decoration-rose-200 underline-offset-4">{label}</span>
@@ -104,7 +102,7 @@ export default function ProfileSidebar() {
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
     </aside>
   )
 }

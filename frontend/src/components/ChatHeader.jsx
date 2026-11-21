@@ -15,7 +15,7 @@ export default function ChatHeader({ serverStatus }) {
         CH
       </div>
       <div className="min-w-0 flex-1">
-        <h1 className="text-base font-semibold text-stone-900 dark:text-stone-100">
+        <h1 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100">
           Chat with Chris Hsiao
         </h1>
         <p className="truncate text-sm text-stone-500 dark:text-stone-400">
@@ -28,7 +28,7 @@ export default function ChatHeader({ serverStatus }) {
       >
         <span className="relative flex h-2 w-2">
           {status.pulse && (
-            <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${status.dot}`} />
+            <span className={`absolute inline-flex h-full w-full animate-ping rounded-full motion-reduce:animate-none opacity-75 ${status.dot}`} />
           )}
           <span className={`relative inline-flex h-2 w-2 rounded-full ${status.dot}`} />
         </span>

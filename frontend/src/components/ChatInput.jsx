@@ -41,7 +41,7 @@ export default function ChatInput({ onSend, disabled }) {
       <button
         type="submit"
         disabled={disabled || !value.trim()}
-        className="h-[44px] rounded-xl bg-rose-600 px-5 text-sm font-medium text-white transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
+        className="h-[44px] rounded-xl bg-rose-600 px-5 text-sm font-medium text-white transition hover:bg-rose-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Send
       </button>
