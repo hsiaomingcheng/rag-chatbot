@@ -9,6 +9,13 @@ services:
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     autoDeployTrigger: commit
+    # rootDir alone only redeploys on changes inside backend/. The server also
+    # reads the knowledge base in data/, so changes there must redeploy too.
+    # Paths are relative to the repo root.
+    buildFilter:
+      paths:
+        - backend/**
+        - data/**
     envVars:
       # Pinned so the cloud matches the Python we developed and tested with.
       - key: PYTHON_VERSION
