@@ -51,8 +51,9 @@ The trade-off: the free hosting tier has an ephemeral disk, so the database disa
 Render's free tier spins the service down after 15 minutes without traffic, and waking it takes around a minute (I measured about 50 seconds). Rather than let the page look broken, the frontend:
 
 - pings `/api/health` when the page opens and shows a "Waking up the server…" banner if there is no quick answer,
-- retries every 3 seconds for up to about 90 seconds, locks the input while waiting, and unlocks it as soon as the server responds,
-- shows a clear error if the server never comes up, and friendly messages for rate limits and interrupted answers.
+- keeps checking every few seconds for about 90 seconds, locks the input while waiting, and unlocks it as soon as the server responds,
+- if the server is still down after that, shows a clear error, then checks every 15 seconds for up to 10 minutes (paused while the tab is in the background) and clears the error as soon as the server comes back. Checking stops once the server answers, so an open tab never keeps the free-tier server awake,
+- shows friendly messages for rate limits and interrupted answers.
 
 On the backend, transient Google errors (429 and 503) are retried automatically before an error is shown.
 
