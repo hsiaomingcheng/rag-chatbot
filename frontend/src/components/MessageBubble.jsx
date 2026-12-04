@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm' // turns bare URLs into clickable links
 
 // Tailwind removes default list/paragraph styling, so give Markdown elements their look here.
 const markdownComponents = {
@@ -44,7 +45,7 @@ export default function MessageBubble({ role, text, isError }) {
         } ${style}`}
       >
         {renderAsMarkdown ? (
-          <ReactMarkdown components={markdownComponents}>{text}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{text}</ReactMarkdown>
         ) : (
           text
         )}

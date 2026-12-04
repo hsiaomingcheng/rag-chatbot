@@ -18,6 +18,12 @@ const ICONS = {
       <path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3.5 5.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM6 12v6.5h3V12H6zm5 0v6.5h3v-3.4c0-1 .4-1.7 1.3-1.7.8 0 1.2.6 1.2 1.7v3.4h3v-4c0-2.4-1.1-3.7-3-3.7-1.2 0-2 .5-2.5 1.2V12h-3z" />
     </svg>
   ),
+  globe: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+  ),
   email: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -27,6 +33,7 @@ const ICONS = {
 }
 
 const LINKS = [
+  { icon: 'globe', label: 'Portfolio website', href: 'https://portfolio.hsiao516.workers.dev' },
   { icon: 'github', label: 'Source code on GitHub', href: 'https://github.com/hsiaomingcheng/rag-chatbot' },
   { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ming-cheng-hsiao/' },
   { icon: 'email', label: 'chris.hsiao.nz@gmail.com', href: 'mailto:chris.hsiao.nz@gmail.com' },
@@ -52,8 +59,8 @@ export default function ProfileSidebar() {
           Chris Hsiao
         </h2>
         <p className="mt-2 leading-relaxed">
-          Frontend developer moving into full-stack, and exploring AI. Master of Applied
-          Computing student at Lincoln University.
+          Frontend developer moving into full-stack, and exploring AI. Completed a Master of
+          Applied Computing at Lincoln University. Holds a New Zealand open work visa.
         </p>
       </div>
 
