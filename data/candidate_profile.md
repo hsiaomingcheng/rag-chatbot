@@ -2,7 +2,7 @@
 
 ## About Chris
 
-Chris Hsiao (full name MingCheng Hsiao) is a Frontend Developer with 5+ years of experience building responsive, scalable web applications. He has experience developing server-side rendered applications, optimizing app performance, and working with APIs. He is seeking to bring this experience into a full-stack development role.
+Chris Hsiao (full name MingCheng Hsiao) is a Frontend Developer with seven years of commercial experience building responsive, scalable web applications. He has experience developing server-side rendered applications, optimizing app performance, and working with APIs. He is seeking to bring this experience into a full-stack development role.
 
 Chris completed the coursework for a Master of Applied Computing at Lincoln University in New Zealand in November 2026, and has a completion letter from the university. His graduation ceremony is expected in May 2027. On 2 December 2026 he was granted a 3-year New Zealand Post-Study Work Visa, an open work visa that lets him work full-time for any employer in New Zealand.
 
@@ -16,51 +16,53 @@ Chris completed the coursework for a Master of Applied Computing at Lincoln Univ
 
 ## Education
 
-- Master of Applied Computing, Lincoln University, New Zealand. Coursework completed November 2026 (completion letter issued); graduation ceremony expected May 2027.
+- Master of Applied Computing, Lincoln University, New Zealand. Coursework completed November 2026 (completion letter issued); graduation ceremony expected May 2027. Coursework included Advanced Database, comparing Neo4j with PostgreSQL, and a group project run with Scrum and Jira.
 - Bachelor of Business Administration in Information Management, Kun Shan University, Taiwan. Graduated 2010.
+- AI Agents Fundamentals certificate, Hugging Face.
 
 ## Work Experience
 
 ### Intern at Frizzell Agricultural Electronics (Jun 2026 – Nov 2026)
 
-Chris built a new official website for Frizzell Agricultural Electronics using WordPress, based on current data and a new structure design.
+Chris was the company's sole IT person and rebuilt its WordPress and WooCommerce website.
 
-- Responsibilities: collecting the essential data, providing website suggestions and designs to the employer, and maintaining production issues.
-- Achievement: created a new structure for the whole website with a three-layer direction (industries, then solutions, then products), helping users easily find what they need.
+- Worked directly with the non-technical general manager to gather requirements, plan timelines and report progress.
+- Moved all of the old site's data into the new site first, then replaced the old pages with the new design on that base.
+- Designed a new three-level site structure (industries, then solutions, then products) so customers can find what they need more easily.
+- Added image alt text and checked colour contrast for accessibility; maintained the live site and fixed production issues.
 
 ### Frontend Developer at Bravo Star International Company Limited, Taiwan (Jun 2021 – Mar 2025)
 
-At Bravo Star, Chris worked on frontend development for a large-scale multi-client platform, collaborating with backend and product teams.
+At Bravo Star, Chris did frontend development for a large multi-client platform, working with backend and product teams.
 
-- Built frontend components and communicated with backend APIs to display dynamic content, using React, Vue.js, and Nuxt3.
-- Developed and maintained 15+ responsive websites within a single large-scale project serving multiple clients.
-- Reduced bundle size by 5% by switching to minified versions of third-party plugins, and used lazy loading and code splitting to speed up website loading.
-- Achievement: used Nuxt3 to build a server-side rendered website, r88games.com.
-- Achievement: optimized website performance through code splitting, lazy loading, and image compression, significantly improving page loading speed.
+- Built the Rich88 website (r88games.com) with Nuxt3 and server-side rendering, as a two-person team with his manager.
+- Developed and maintained 15+ responsive client websites within one large platform using React, Vue.js and Nuxt3.
+- Added role-based permission checks to every new admin feature: hid actions and menu pages by role, and used route guards to block unauthorised URLs.
+- Built an admin feature that lets each client choose the layout for one section of their public website.
+- Built the frontend for around five new e-wallet payment options, connecting to the company's backend APIs.
+- Reduced bundle size by 5% with lazy loading, code splitting and smaller versions of third-party plugins.
+- Worked with self-hosted GitLab, feature branches, code review and a staging environment before each release.
 
 ### Frontend Developer at link8tech, Taiwan (Oct 2020 – May 2021)
 
-At link8tech, Chris worked across the web and app teams, contributing to product features and UI development for custom game platforms on web and mobile.
+At link8tech, Chris developed and maintained game platform products across web and mobile apps.
 
-- Maintained existing online products and developed new features for web and mobile applications using React.js and React Native.
-- Took part in a weekly on-call rotation, triaging and resolving production issues during assigned shifts.
-- Achievement: received positive feedback from the team leader for building three different custom templates for mobile apps.
+- Built web and mobile features with React and React Native, including three custom mobile app templates.
+- Joined a weekly on-call rotation to resolve production issues, and took part in daily stand-ups.
 
 ### Frontend Developer at Liren Technology Co., Ltd., Taiwan (Apr 2019 – Apr 2020)
 
-At Liren Technology, Chris developed new customer landing pages and maintained game platform pages.
+At Liren Technology, Chris developed and maintained game platform products across web and mobile.
 
-- Maintained bank verification with the cash flow group.
-- Built reusable React components using a three-level component structure to improve code maintainability.
-- Achievement: implemented new mobile widgets and a new landing page template.
+- Built a new landing page template and new customer landing pages.
+- Built reusable React components with a three-level component structure, including an app-store-style swipe bar for mobile pages.
 
 ### Frontend Developer at WADE DIGITAL DESIGN, Taiwan (Feb 2017 – Feb 2019)
 
-At WADE DIGITAL DESIGN, Chris collaborated with cross-functional teams throughout project lifecycles, from requirements gathering to deployment, delivering pixel-perfect designs within tight deadlines.
+At WADE DIGITAL DESIGN, Chris built responsive websites for clients in many different industries.
 
-- Translated design mockups into responsive HTML/CSS pages.
-- Implemented CSS/JS animation to enhance user interaction and visual experience.
-- Achievement: built websites for different business types, including MAY CHEN, MOCA Taipei, GOODTIRE, Papillon, and H2O Hotel.
+- Turned design mockups into responsive HTML/CSS pages with CSS and JavaScript animations, working closely with UX/UI designers.
+- Delivered websites for clients including MAY CHEN, MOCA Taipei, GOODTIRE, Papillon and H2O Hotel, and set up Schema structured data for richer search results.
 
 ## Portfolio: live websites Chris has built
 
@@ -80,6 +82,14 @@ Built at WADE DIGITAL DESIGN:
 
 Chris's personal portfolio website: https://portfolio.hsiao516.workers.dev
 
+## Personal project: TodoFlow
+
+TodoFlow is a Trello-style board app Chris built. Source code: https://github.com/hsiaomingcheng/Todo-app. Live demo: https://todo-app-two-olive-85.vercel.app
+
+- A board app with lists, cards, drag-and-drop, labels, checklists and search, built with a TypeScript React frontend and a FastAPI backend.
+- JWT authentication and Argon2 password hashing; PostgreSQL accessed with plain SQL; deployed across Vercel, Render and Neon.
+- Built with Claude Code by splitting the work into small steps and reviewing each part himself.
+
 ## Volunteering
 
 ### Volunteer at Avonside Elder Care Group (Apr 2026 – Jul 2026)
@@ -88,10 +98,11 @@ Chris volunteered weekly with a local elder care group in Christchurch, New Zeal
 
 ## Skills
 
-- Frontend: React, Vue.js, Nuxt3, JavaScript, TypeScript, HTML, CSS, SCSS, Pinia, AJAX
-- Backend and APIs: Python, Flask, FastAPI, RESTful API
-- Databases: PostgreSQL, MySQL
-- Tools: Git/GitHub
+- Frontend: React, Vue.js, Nuxt3, React Native, JavaScript, TypeScript, HTML, CSS, SCSS, Tailwind CSS, Pinia, Axios
+- Backend and databases: Python, FastAPI, Flask, RESTful APIs, PostgreSQL, MySQL, SQL, Neo4j (coursework)
+- AI and LLM: Gemini API, retrieval-augmented generation (RAG), embeddings, vector search (ChromaDB), prompt design, Claude Code
+- Security: JWT authentication, Argon2 password hashing, role-based access control
+- Tools and practices: Git, GitHub, GitLab, code review, CI/CD (Vercel), Render, Neon, Cloudflare, Jira, Agile/Scrum
 
 ## References
 
@@ -115,11 +126,11 @@ The more he learned, the more he wanted to understand. For Chris, this project i
 
 ### How the RAG chatbot works
 
-The chatbot uses Retrieval-Augmented Generation (RAG): it first finds the relevant parts of Chris's CV, then asks an AI model to answer using only those parts.
+The chatbot uses Retrieval-Augmented Generation (RAG) with tool calling: the AI model first chooses how to look things up in Chris's CV, then answers only from what it found.
 
-- When the server starts, the knowledge base (Chris's CV) is split into chunks by section heading. Each chunk is turned into a vector with Google's gemini-embedding-001 model and stored in ChromaDB.
-- When a visitor asks a question, the question is turned into a vector the same way, and the 5 most similar chunks are retrieved.
-- The question and those chunks are sent to Gemini (gemini-3.5-flash-lite), which is instructed to answer only from that material. The answer streams back to the browser piece by piece.
+- On startup, the CV is split into chunks by section heading. Each chunk is tagged with its section (for example Work Experience), turned into a vector with Google's gemini-embedding-001 model, and stored in ChromaDB.
+- For each question, Gemini (gemini-3.5-flash-lite) must pick a tool: a search that returns the 5 chunks most similar to the question, or one that returns Chris's whole work history, so "Which companies has he worked for?" never misses a job. It can use both.
+- Gemini then answers only from the tool results, and the answer streams back to the browser piece by piece.
 
 ### Tech stack and design decisions in the RAG chatbot
 

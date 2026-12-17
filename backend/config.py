@@ -19,7 +19,7 @@ KNOWLEDGE_BASE_PATH = PROJECT_DIR / "data" / "candidate_profile.md"
 CHROMA_DIR = BACKEND_DIR / "chroma_db"
 COLLECTION_NAME = "candidate_profile"
 
-CHUNK_SIZE = 800  # max characters per chunk
+CHUNK_SIZE = 1000  # max characters per chunk
 CHUNK_OVERLAP = 100  # characters shared between neighbouring chunks
 TOP_K = 5  # how many chunks to retrieve per question
 
