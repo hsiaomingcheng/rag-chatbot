@@ -50,7 +50,7 @@ flowchart LR
 
 My knowledge base is a single CV, under twenty chunks. A hosted vector database would add cost, an account, and a network hop for no benefit at this size. ChromaDB runs inside the backend process and needs no external service.
 
-The trade-off: the free hosting tier has an ephemeral disk, so the database disappears on every restart. Because the corpus is tiny, rebuilding it costs one batch of embedding requests, so I made rebuilding automatic instead of paying for persistent storage. On startup the server fingerprints (SHA-256) the knowledge base file and compares it with a fingerprint stored in the collection. If the database is missing or the CV has changed, it rebuilds; otherwise it skips the work. For a much larger corpus I would move to a persistent store.
+The trade-off: the free hosting tier has an ephemeral disk, so the database disappears on every restart. Because the corpus is tiny, rebuilding it costs one batch of embedding requests, so I made rebuilding automatic instead of paying for persistent storage. On startup the server fingerprints (SHA-256) the knowledge base file together with the chunking settings and compares it with a fingerprint stored in the collection. If the database is missing, or the CV or the chunking settings have changed, it rebuilds; otherwise it skips the work. For a much larger corpus I would move to a persistent store.
 
 ### Why tool calling instead of a fixed top-K
 

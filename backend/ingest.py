@@ -15,7 +15,7 @@ import config
 EMBED_BATCH_SIZE = 50
 # Bump this when the way chunks are built or stored changes, so the database is
 # rebuilt even though the knowledge base text itself did not change.
-INGEST_VERSION = 2
+INGEST_VERSION = 3
 
 
 def load_text(path):
@@ -56,17 +56,48 @@ def split_into_sections(text):
 
 
 def split_long_text(text, size, overlap):
-    """Cut text that is longer than `size` into overlapping pieces."""
+    """Cut text longer than `size` into pieces, only at natural boundaries.
+
+    Pieces are built from whole lines (each bullet or paragraph is one line),
+    so a cut never lands in the middle of a sentence or a word. The last line
+    of a piece is repeated at the start of the next one, so text near a cut
+    keeps its context.
+    """
     if len(text) <= size:
         return [text]
+
     pieces = []
-    start = 0
-    while start < len(text):
-        pieces.append(text[start : start + size])
-        if start + size >= len(text):
-            break
-        start += size - overlap
+    current = []
+    for unit in _split_into_units(text, size, overlap):
+        if current and len("\n".join(current + [unit])) > size:
+            pieces.append("\n".join(current))
+            last = current[-1]
+            # Repeat the previous line only if it still leaves room for this one.
+            current = [last] if len(last) + 1 + len(unit) <= size else []
+        current.append(unit)
+    if current:
+        pieces.append("\n".join(current))
     return pieces
+
+
+def _split_into_units(text, size, overlap):
+    """Lines first. A line longer than `size` is split into sentences, and a
+    sentence longer than `size` is cut by characters as a last resort."""
+    units = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if len(line) <= size:
+            units.append(line)
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+", line):
+            if len(sentence) <= size:
+                units.append(sentence)
+            else:
+                step = size - overlap
+                units.extend(sentence[i : i + size] for i in range(0, len(sentence) - overlap, step))
+    return units
 
 
 def build_chunks(text):
@@ -96,8 +127,10 @@ def embed_documents(client, chunks):
 
 
 def fingerprint(text):
-    """A short code that changes whenever the knowledge base text or INGEST_VERSION changes."""
-    return hashlib.sha256(f"{INGEST_VERSION}\n{text}".encode("utf-8")).hexdigest()
+    """A short code that changes whenever anything that shapes the chunks changes:
+    the knowledge base text, the chunk settings, or INGEST_VERSION."""
+    settings = f"{INGEST_VERSION}|{config.CHUNK_SIZE}|{config.CHUNK_OVERLAP}"
+    return hashlib.sha256(f"{settings}\n{text}".encode("utf-8")).hexdigest()
 
 
 def has_api_key():
