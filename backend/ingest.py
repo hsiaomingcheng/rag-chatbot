@@ -13,6 +13,9 @@ from google.genai import types
 import config
 
 EMBED_BATCH_SIZE = 50
+# Bump this when the way chunks are built or stored changes, so the database is
+# rebuilt even though the knowledge base text itself did not change.
+INGEST_VERSION = 2
 
 
 def load_text(path):
@@ -22,20 +25,33 @@ def load_text(path):
 
 
 def split_into_sections(text):
-    """Split markdown at headings. Returns a list of (heading, body)."""
+    """Split markdown at headings. Returns a list of (section, heading, body).
+
+    `section` is the top-level (##) heading a piece belongs to, e.g. every job
+    under "## Work Experience" gets section "Work Experience". Tools use it to
+    fetch a whole section at once.
+    """
     sections = []
+    section = ""
     heading = ""
     lines = []
+
+    def flush():
+        body = "\n".join(lines).strip()
+        if body:
+            sections.append((section, heading, body))
+
     for line in text.splitlines():
-        if re.match(r"#{1,3} ", line):
-            if "\n".join(lines).strip():
-                sections.append((heading, "\n".join(lines).strip()))
+        match = re.match(r"(#{1,3}) ", line)
+        if match:
+            flush()
             heading = line.lstrip("# ").strip()
+            if len(match.group(1)) <= 2:  # "#" or "##" starts a new section
+                section = heading
             lines = []
         else:
             lines.append(line)
-    if "\n".join(lines).strip():
-        sections.append((heading, "\n".join(lines).strip()))
+    flush()
     return sections
 
 
@@ -54,11 +70,15 @@ def split_long_text(text, size, overlap):
 
 
 def build_chunks(text):
-    """Every chunk starts with its section heading, so it still makes sense on its own."""
+    """Returns a list of {"text", "section"}.
+
+    Every chunk starts with its own heading, so it still makes sense on its own.
+    """
     chunks = []
-    for heading, body in split_into_sections(text):
+    for section, heading, body in split_into_sections(text):
         for piece in split_long_text(body, config.CHUNK_SIZE, config.CHUNK_OVERLAP):
-            chunks.append(f"{heading}\n{piece}" if heading else piece)
+            chunk_text = f"{heading}\n{piece}" if heading else piece
+            chunks.append({"text": chunk_text, "section": section})
     return chunks
 
 
@@ -76,8 +96,8 @@ def embed_documents(client, chunks):
 
 
 def fingerprint(text):
-    """A short code that changes whenever the knowledge base text changes."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    """A short code that changes whenever the knowledge base text or INGEST_VERSION changes."""
+    return hashlib.sha256(f"{INGEST_VERSION}\n{text}".encode("utf-8")).hexdigest()
 
 
 def has_api_key():
@@ -90,7 +110,7 @@ def build_database(text):
     print(f"Split the knowledge base into {len(chunks)} chunks.")
 
     client = genai.Client(api_key=config.GEMINI_API_KEY)
-    vectors = embed_documents(client, chunks)
+    vectors = embed_documents(client, [c["text"] for c in chunks])
 
     db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
     # Start fresh each time so re-running never creates duplicates.
@@ -105,8 +125,10 @@ def build_database(text):
     )
     collection.add(
         ids=[f"chunk-{i}" for i in range(len(chunks))],
-        documents=chunks,
+        documents=[c["text"] for c in chunks],
         embeddings=vectors,
+        # "position" keeps the CV's order, so a whole section can be returned in order.
+        metadatas=[{"section": c["section"], "position": i} for i, c in enumerate(chunks)],
     )
     print(f"Stored {collection.count()} chunks in {config.CHROMA_DIR}")
 

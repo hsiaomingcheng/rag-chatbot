@@ -115,11 +115,11 @@ The more he learned, the more he wanted to understand. For Chris, this project i
 
 ### How the RAG chatbot works
 
-The chatbot uses Retrieval-Augmented Generation (RAG): it first finds the relevant parts of Chris's CV, then asks an AI model to answer using only those parts.
+The chatbot uses Retrieval-Augmented Generation (RAG) with tool calling: the AI model first chooses how to look things up in Chris's CV, then answers only from what it found.
 
-- When the server starts, the knowledge base (Chris's CV) is split into chunks by section heading. Each chunk is turned into a vector with Google's gemini-embedding-001 model and stored in ChromaDB.
-- When a visitor asks a question, the question is turned into a vector the same way, and the 5 most similar chunks are retrieved.
-- The question and those chunks are sent to Gemini (gemini-3.5-flash-lite), which is instructed to answer only from that material. The answer streams back to the browser piece by piece.
+- On startup, the CV is split into chunks by section heading. Each chunk is tagged with its section (for example Work Experience), turned into a vector with Google's gemini-embedding-001 model, and stored in ChromaDB.
+- For each question, Gemini (gemini-3.5-flash-lite) must pick a tool: a search that returns the 5 chunks most similar to the question, or one that returns Chris's whole work history, so "Which companies has he worked for?" never misses a job. It can use both.
+- Gemini then answers only from the tool results, and the answer streams back to the browser piece by piece.
 
 ### Tech stack and design decisions in the RAG chatbot
 

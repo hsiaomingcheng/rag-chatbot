@@ -16,17 +16,23 @@ I wanted a portfolio piece that is more than a static page: something a recruite
 flowchart LR
     U[Visitor] --> F[React frontend<br/>Vercel]
     F -- "POST /api/chat/stream (SSE)" --> B[FastAPI backend<br/>Render]
-    B -- "1. embed question" --> E[Gemini embeddings]
-    B -- "2. top-5 similar chunks" --> C[(ChromaDB)]
-    B -- "3. question + chunks" --> L[Gemini LLM]
+    B -- "1. question + tool list" --> L[Gemini LLM]
+    L -- "2. which tool to call" --> B
+    B -- "3a. search_cv: embed query" --> E[Gemini embeddings]
+    B -- "3a. top-5 similar chunks<br/>3b. get_all_work_experience:<br/>every chunk tagged as work" --> C[(ChromaDB)]
+    B -- "4. tool results" --> L
     L -- "streamed answer" --> B
     B -- "streamed answer" --> F
-    K[data/candidate_profile.md] -- "on startup: chunk, embed, store" --> C
+    K[data/candidate_profile.md] -- "on startup: chunk, tag, embed, store" --> C
 ```
 
-1. **Ingest (on server startup).** The knowledge base (`data/candidate_profile.md`) is split into chunks by section heading, each chunk is embedded with `gemini-embedding-001`, and the vectors are stored in ChromaDB.
-2. **Retrieve.** A visitor's question is embedded the same way, and the 5 most similar chunks are fetched.
-3. **Generate.** The question and those chunks are sent to `gemini-3.5-flash-lite` with instructions to answer only from the provided material. The answer streams back to the browser as Server-Sent Events.
+1. **Ingest (on server startup).** The knowledge base (`data/candidate_profile.md`) is split into chunks by section heading. Each chunk is tagged with the top-level section it belongs to (for example, every job is tagged `Work Experience`), embedded with `gemini-embedding-001`, and stored in ChromaDB.
+2. **Choose a tool.** The question is sent to `gemini-3.5-flash-lite` together with two tools, and Gemini must pick at least one:
+   - `search_cv(query)`: embeds a search phrase and returns the 5 most similar chunks. Used for specific questions ("Does Chris know React?").
+   - `get_all_work_experience()`: returns every chunk tagged `Work Experience`, in CV order. Used when the answer needs the complete work history ("Which companies has Chris worked for?").
+   
+   It can call both for mixed questions ("Summarise his career and his skills").
+3. **Generate.** The backend runs the chosen tools and sends their results back to Gemini, which answers only from that material. The answer streams back to the browser as Server-Sent Events.
 
 ## Tech stack
 
@@ -42,9 +48,29 @@ flowchart LR
 
 ### Why ChromaDB (embedded) instead of a hosted vector database
 
-My knowledge base is a single CV, around a dozen chunks. A hosted vector database would add cost, an account, and a network hop for no benefit at this size. ChromaDB runs inside the backend process and needs no external service.
+My knowledge base is a single CV, under twenty chunks. A hosted vector database would add cost, an account, and a network hop for no benefit at this size. ChromaDB runs inside the backend process and needs no external service.
 
 The trade-off: the free hosting tier has an ephemeral disk, so the database disappears on every restart. Because the corpus is tiny, rebuilding it costs one batch of embedding requests, so I made rebuilding automatic instead of paying for persistent storage. On startup the server fingerprints (SHA-256) the knowledge base file and compares it with a fingerprint stored in the collection. If the database is missing or the CV has changed, it rebuilds; otherwise it skips the work. For a much larger corpus I would move to a persistent store.
+
+### Why tool calling instead of a fixed top-K
+
+The first version always retrieved the 5 chunks most similar to the question. That works for specific questions, but not for "list everything" questions: with five jobs in my CV, "Which companies has he worked for?" only worked if all five job chunks happened to win the five slots, and a sixth job would guarantee that one is missed. Raising K is not a fix either, because every other question would then carry more irrelevant text.
+
+I considered four options:
+
+- **An overview chunk** listing every job. No code, but the same facts live in two places.
+- **Semantic routing:** compare the question's embedding with example "list" questions. No extra API call, but it needs example sentences and a tuned similarity threshold.
+- **An LLM classifier** that labels the question first, then the code picks the retrieval path.
+- **Tool calling:** give Gemini a search tool and a "whole work history" tool, and let it choose.
+
+I chose tool calling. Gemini decides from plain-language tool descriptions, handles any phrasing or language, and can combine tools for mixed questions. It also gives me a base to build more agent-like behaviour later.
+
+The trade-offs and safeguards:
+
+- **One extra Gemini call per question** (3 calls for a search question, 2 for a work-history question), adding about a second before the answer starts when the API is not busy.
+- **Gemini must call a tool** (`mode="ANY"`), so it never answers about me from its own memory.
+- **Only one round of tool calls** (the answering call uses `mode="NONE"`), so a question can never loop and burn the free quota.
+- **Proper names stay as written.** Asked in Chinese, the model once translated a company name into a Chinese name that is not in my CV, so the prompt tells it to keep company, school and product names exactly as written.
 
 ### Handling cold starts on free hosting
 
@@ -81,7 +107,7 @@ backend/
   main.py            app setup, CORS, startup database build
   config.py          models, paths, limits (one place to change them)
   ingest.py          chunking, embedding, ChromaDB storage
-  rag_chain.py       retrieval + streamed generation
+  rag_chain.py       retrieval tools, tool calling, streamed generation
   api/               one file per endpoint group (health, chat)
 frontend/
   src/api/           client for the streaming API
@@ -117,6 +143,6 @@ The first backend start builds the vector database automatically.
 
 ## Known limitations and next steps
 
-- **"List everything" questions.** Retrieval returns a fixed number of chunks (5), so a question like "list all my work experience" could miss items as the knowledge base grows. My planned fix: classify the question type first, then fetch every chunk tagged with that category instead of relying on a fixed top-K.
-- **Knowledge base scope.** It currently contains my CV only. Coursework, project write-ups, and an explanation of this project are planned additions.
+- **Knowledge base scope.** It contains my CV, live links to websites I built, and an explanation of this project. Coursework and why I am moving into full-stack work are planned additions.
+- **Only work history has a "fetch everything" tool.** Other sections are small enough that search finds them whole. If they grow, they can get the same kind of tool.
 - **No automated tests yet.** I verified the pipeline, error paths, and deployment manually.
